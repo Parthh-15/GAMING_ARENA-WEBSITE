@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ParthPlayz Arena| Premium Gaming Hub</title>
+  <!-- Bootstrap 5.3 + Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800&family=Rajdhani:wght@300;400;600&display=swap" rel="stylesheet">
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ========== NAVBAR ========== -->
+  <nav class="navbar navbar-expand-lg gaming-navbar sticky-top" data-bs-theme="dark">
+    <div class="container">
+      <a class="navbar-brand" href="#">
+        <img src="https://cdn-icons-png.flaticon.com/512/1384/1384060.png" alt="ParthPlayz Arena" width="40" height="40" class="d-inline-block align-text-top me-2">
+        <span class="brand-text">ParthPlayz<span class="text-neon">Arena</span></span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#gamingNavbar" 
+              aria-controls="gamingNavbar" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="gamingNavbar">
+        <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+          <li class="nav-item">
+            <a class="nav-link active" href="#home">HOME</a>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+              GAMES
+            </a>
+            <ul class="dropdown-menu gaming-dropdown">
+              <li><a class="dropdown-item" href="#action">Action</a></li>
+              <li><a class="dropdown-item" href="#rpg">RPG</a></li>
+              <li><a class="dropdown-item" href="#shooter">Shooter</a></li>
+              <li><a class="dropdown-item" href="#racing">Racing</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><a class="dropdown-item" href="#all">All Games</a></li>
+            </ul>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#tournaments">TOURNAMENTS</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#community">COMMUNITY</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#store">STORE</a>
+          </li>
+        </ul>
+        <form class="d-flex me-3" role="search">
+          <input class="form-control gaming-search me-2" type="search" placeholder="Search games..." aria-label="Search">
+          <button class="btn btn-neon" type="submit"><i class="bi bi-search"></i></button>
+        </form>
+        <div class="d-flex gap-2">
+          <button class="btn btn-outline-neon" data-bs-toggle="modal" data-bs-target="#loginModal">
+            <i class="bi bi-person"></i>
+          </button>
+          <button class="btn btn-neon" data-bs-toggle="offcanvas" data-bs-target="#cartCanvas">
+            <i class="bi bi-cart3"></i><span class="badge bg-danger ms-1" id="cartCount">3</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ========== OFF CANVAS CART ========== -->
+  <div class="offcanvas offcanvas-end gaming-canvas" tabindex="-1" id="cartCanvas" aria-labelledby="cartCanvasLabel">
+    <div class="offcanvas-header">
+      <h5 class="offcanvas-title" id="cartCanvasLabel">
+        <i class="bi bi-cart-check text-neon me-2"></i>YOUR CART
+      </h5>
+      <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body">
+      <div class="cart-item">
+        <img src="https://picsum.photos/id/1043/60/60" alt="game" class="cart-img">
+        <div class="cart-details">
+          <h6>Cyberpunk 2077</h6>
+          <p>$59.99</p>
+        </div>
+        <button class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button>
+      </div>
+      <div class="cart-item">
+        <img src="https://picsum.photos/id/104/60/60" alt="game" class="cart-img">
+        <div class="cart-details">
+          <h6>Elden Ring</h6>
+          <p>$49.99</p>
+        </div>
+        <button class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button>
+      </div>
+      <div class="cart-item">
+        <img src="https://picsum.photos/id/106/60/60" alt="game" class="cart-img">
+        <div class="cart-details">
+          <h6>FC 24</h6>
+          <p>$69.99</p>
+        </div>
+        <button class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button>
+      </div>
+      <hr class="bg-white">
+      <div class="d-flex justify-content-between text-white">
+        <span>Total:</span>
+        <span class="text-neon fw-bold">$179.97</span>
+      </div>
+      <button class="btn btn-neon w-100 mt-4">CHECKOUT</button>
+    </div>
+  </div>
+
+  <!-- ========== MODAL LOGIN ========== -->
+  <div class="modal fade gaming-modal" id="loginModal" tabindex="-1">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title"><i class="bi bi-shield-lock text-neon me-2"></i>PLAYER LOGIN</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <form>
+            <div class="mb-3">
+              <label class="form-label">Gamer Tag</label>
+              <input type="text" class="form-control gaming-input" placeholder="Enter your gamertag">
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Password</label>
+              <input type="password" class="form-control gaming-input" placeholder="••••••••">
+            </div>
+            <div class="mb-3 form-check">
+              <input type="checkbox" class="form-check-input" id="remember">
+              <label class="form-check-label" for="remember">Remember me</label>
+            </div>
+            <button type="submit" class="btn btn-neon w-100">LOGIN</button>
+          </form>
+          <div class="text-center mt-3">
+            <a href="#" class="text-neon-hover">New here? Create account</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== HERO CAROUSEL ========== -->
+  <section id="home" class="hero-section">
+    <div id="gameCarousel" class="carousel slide carousel-fade" data-bs-ride="carousel">
+      <div class="carousel-indicators">
+        <button type="button" data-bs-target="#gameCarousel" data-bs-slide-to="0" class="active"></button>
+        <button type="button" data-bs-target="#gameCarousel" data-bs-slide-to="1"></button>
+        <button type="button" data-bs-target="#gameCarousel" data-bs-slide-to="2"></button>
+      </div>
+      <div class="carousel-inner">
+        <div class="carousel-item active">
+          <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80" class="d-block w-100" alt="gaming setup">
+          <div class="carousel-caption">
+            <h5 class="animate__animated animate__fadeInDown">WELCOME TO</h5>
+            <h1 class="animate__animated animate__fadeInUp">ParthPlayz<span class="text-neon">Arena</span></h1>
+            <p class="animate__animated animate__fadeInUp">The Ultimate Gaming Destination</p>
+            <button class="btn btn-neon btn-lg animate__animated animate__zoomIn" data-bs-toggle="tooltip" title="Join the battle!">PLAY NOW</button>
+          </div>
+        </div>
+        <div class="carousel-item">
+          <img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?ixlib=rb-4.0.3&auto=format&fit=crop&w=2071&q=80" class="d-block w-100" alt="esports arena">
+          <div class="carousel-caption">
+            <h5>ESPORTS TOURNAMENT</h5>
+            <h2>$50,000 PRIZE POOL</h2>
+            <p>Register now for the championship</p>
+            <button class="btn btn-outline-neon btn-lg">JOIN TOURNAMENT</button>
+          </div>
+        </div>
+        <div class="carousel-item">
+          <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80" class="d-block w-100" alt="game collection">
+          <div class="carousel-caption">
+            <h5>SUMMER SALE</h5>
+            <h2>UP TO 70% OFF</h2>
+            <p>Hundreds of games on discount</p>
+            <button class="btn btn-neon btn-lg">SHOP NOW</button>
+          </div>
+        </div>
+      </div>
+      <button class="carousel-control-prev" type="button" data-bs-target="#gameCarousel" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Previous</span>
+      </button>
+      <button class="carousel-control-next" type="button" data-bs-target="#gameCarousel" data-bs-slide="next">
+        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Next</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- ========== GAME CATEGORIES ========== -->
+  <section class="categories-section">
+    <div class="container">
+      <div class="section-header">
+        <h2>GAME <span class="text-neon">CATEGORIES</span></h2>
+        <p>Explore thousands of games across all genres</p>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-3 col-6">
+          <div class="category-card" data-bs-toggle="popover" title="Action Games" data-bs-content="500+ action games available">
+            <i class="bi bi-activity"></i>
+            <h5>ACTION</h5>
+          </div>
+        </div>
+        <div class="col-md-3 col-6">
+          <div class="category-card" data-bs-toggle="popover" title="RPG Games" data-bs-content="300+ RPG adventures">
+            <i class="bi bi-journal-bookmark-fill"></i>
+            <h5>RPG</h5>
+          </div>
+        </div>
+        <div class="col-md-3 col-6">
+          <div class="category-card" data-bs-toggle="popover" title="Shooter Games" data-bs-content="200+ FPS & TPS">
+            <i class="bi bi-crosshair"></i>
+            <h5>SHOOTER</h5>
+          </div>
+        </div>
+        <div class="col-md-3 col-6">
+          <div class="category-card" data-bs-toggle="popover" title="Racing Games" data-bs-content="150+ racing titles">
+            <i class="bi bi-car-front"></i>
+            <h5>RACING</h5>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== FEATURED GAMES ========== -->
+  <section class="featured-games">
+    <div class="container">
+      <div class="section-header">
+        <h2>FEATURED <span class="text-neon">GAMES</span></h2>
+        <p>Top picks from our collection</p>
+      </div>
+      <div class="row g-4">
+        <div class="col-lg-3 col-md-6">
+          <div class="game-card">
+            <div class="game-badge">-20%</div>
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSu4xe22shKeAjwR4oVIuBbrQ_cJm9cMFd51Q&s" alt="game" class="game-img">
+            <div class="game-info">
+              <h4>Cyber Realms</h4>
+              <div class="rating">
+                <i class="bi bi-star-fill text-warning"></i>
+                <i class="bi bi-star-fill text-warning"></i>
+                <i class="bi bi-star-fill text-warning"></i>
+                <i class="bi bi-star-fill text-warning"></i>
+                <i class="bi bi-star-half text-warning"></i>
+                <span>(4.5k)</span>
+              </div>
+              <div class="price">
+                <span class="old-price">$59.99</span>
+                <span class="new-price">$47.99</span>
+              </div>
+              <button class="btn btn-neon w-100" data-bs-toggle="tooltip" title="Add to cart">
+                <i class="bi bi-cart-plus"></i> ADD TO CART
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-3 col-md-6">
+          <div class="game-card">
+            <div class="game-badge">HOT</div>
+            <img src="https://www.apunkagames.net/wp-content/uploads/2016/09/shadow2Bops2Bred2Bmercury2Bcover-1.jpg" alt="game" class="game-img">
+            <div class="game-info">
+              <h4>Shadow Ops</h4>
+              <div class="rating">
+                <i class="bi bi-star-fill text-warning"></i>
+                <i class="bi bi-star-fill text-warning"></i>
+                <i class="bi bi-star-fill text-warning"></i>
+                <i class="bi bi-star-fill text-warning"></i>
+                <i class="bi bi-star-fill text-warning"></i>
+                <span>(8.2k)</span>
+              </div>
+              <div class="price">
+                <span class="new-price">$49.99</span>
+              </div>
+              <button class="btn btn-neon w-100"><i class="bi bi-cart-plus"></i> ADD TO CART</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-3 col-md-6">
+          <div class="game-card">
+            <div class="game-badge">-30%</div>
+            <img src="https://images.squarespace-cdn.com/content/v1/66d3a8c04521df662db614a6/1729470522172-ZI37TXU70W4G1JLUW7QC/Asphalt_Legends_Unite_cover.png" alt="game" class="game-img">
+            <div class="game-info">
+              <h4>Asphalt Legends</h4>
+              <div class="rating">
+                <i class="bi bi-star-fill text-warning"></i>
+                <i class="bi bi-star-fill text-warning"></i>
+                <i class="bi bi-star-fill text-warning"></i>
+                <i class="bi bi-star-fill text-warning"></i>
+                <i class="bi bi-star-half text-warning"></i>
+                <span>(5.7k)</span>
+              </div>
+              <div class="price">
+                <span class="old-price">$69.99</span>
+                <span class="new-price">$48.99</span>
+              </div>
+              <button class="btn btn-neon w-100"><i class="bi bi-cart-plus"></i> ADD TO CART</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-3 col-md-6">
+          <div class="game-card">
+            <div class="game-badge">NEW</div>
+            <img src="https://howlongtobeat.com/games/33168_Dragon_Saga.jpg" alt="game" class="game-img">
+            <div class="game-info">
+              <h4>Dragon Saga</h4>
+              <div class="rating">
+                <i class="bi bi-star-fill text-warning"></i>
+                <i class="bi bi-star-fill text-warning"></i>
+                <i class="bi bi-star-fill text-warning"></i>
+                <i class="bi bi-star-fill text-warning"></i>
+                <i class="bi bi-star text-warning"></i>
+                <span>(3.1k)</span>
+              </div>
+              <div class="price">
+                <span class="new-price">$39.99</span>
+              </div>
+              <button class="btn btn-neon w-100"><i class="bi bi-cart-plus"></i> ADD TO CART</button>
+            </div>
+          </div>
+        </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== TOURNAMENT CARDS ========== -->
+  <section class="tournament-section" id="tournaments">
+  <div class="container">
+    <div class="section-header text-center mb-5">
+      <h2>LIVE <span class="text-neon">TOURNAMENTS</span></h2>
+      <p>Compete with players worldwide</p>
+    </div>
+
+    <div class="row g-4">
+
+      <!-- BATTLE ROYALE -->
+      <div class="col-lg-4">
+        <div class="tournament-card p-4">
+          <h3 class="text-center mb-3">BATTLE ROYALE</h3>
+
+          <p>💰 Entry Fee: <strong>$20</strong></p>
+          <p>🏆 Prize Pool: <strong>$10,000</strong></p>
+          <p>👥 Players: <span id="brPlayers">256</span>/500</p>
+          <p>⏳ Starts in: <span id="brTimer"></span></p>
+
+          <div class="progress mb-3">
+            <div class="progress-bar bg-neon" id="brProgress"></div>
+          </div>
+
+          <button class="btn btn-neon w-100 join-btn"
+                  data-id="br"
+                  data-max="500"
+                  data-fee="20">
+            JOIN NOW
+          </button>
+        </div>
+      </div>
+
+      <!-- RPG CHAMPIONSHIP -->
+      <div class="col-lg-4">
+        <div class="tournament-card p-4">
+          <h3 class="text-center mb-3">RPG CHAMPIONSHIP</h3>
+
+          <p>💰 Entry Fee: <strong>$30</strong></p>
+          <p>🏆 Prize Pool: <strong>$15,000</strong></p>
+          <p>👥 Players: <span id="rpgPlayers">89</span>/200</p>
+          <p>⏳ Starts in: <span id="rpgTimer"></span></p>
+
+          <div class="progress mb-3">
+            <div class="progress-bar bg-neon" id="rpgProgress"></div>
+          </div>
+
+          <button class="btn btn-neon w-100 join-btn"
+                  data-id="rpg"
+                  data-max="200"
+                  data-fee="30">
+            JOIN NOW
+          </button>
+        </div>
+      </div>
+
+      <!-- RACING CUP -->
+      <div class="col-lg-4">
+        <div class="tournament-card p-4">
+          <h3 class="text-center mb-3">RACING CUP</h3>
+
+          <p>💰 Entry Fee: <strong>$15</strong></p>
+          <p>🏆 Prize Pool: <strong>$8,000</strong></p>
+          <p>👥 Players: <span id="racePlayers">45</span>/100</p>
+          <p>⏳ Starts in: <span id="raceTimer"></span></p>
+
+          <div class="progress mb-3">
+            <div class="progress-bar bg-neon" id="raceProgress"></div>
+          </div>
+
+          <button class="btn btn-neon w-100 join-btn"
+                  data-id="race"
+                  data-max="100"
+                  data-fee="15">
+            JOIN NOW
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+  <!-- ========== ALERTS ========== -->
+  <div class="container">
+    <div class="alerts-wrapper">
+      <div class="alert alert-neon alert-dismissible fade show" role="alert">
+        <i class="bi bi-megaphone-fill me-2"></i>
+        <strong>NEW UPDATE!</strong> Summer Sale is live - Up to 70% off on 500+ games!
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== COMMUNITY SECTION ========== -->
+  <section class="community-section" id="community">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-lg-6">
+          <div class="community-content">
+            <h2>JOIN OUR <span class="text-neon">COMMUNITY</span></h2>
+            <p>Connect with millions of gamers worldwide. Share your achievements, join clans, and make new friends.</p>
+            <div class="stats d-flex gap-4">
+              <div>
+                <h3>10M+</h3>
+                <p>Active Players</p>
+              </div>
+              <div>
+                <h3>5K+</h3>
+                <p>Daily Matches</p>
+              </div>
+              <div>
+                <h3>150+</h3>
+                <p>Countries</p>
+              </div>
+            </div>
+            <button class="btn btn-neon btn-lg mt-3" data-bs-toggle="popover" title="Join Discord" data-bs-content="Get instant access to our Discord server!">
+              <i class="bi bi-discord"></i> JOIN DISCORD
+            </button>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <img src="https://images.unsplash.com/photo-1547394765-185e1e68f34e?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80" alt="gaming community" class="img-fluid rounded-4">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== STORE SECTION ========== -->
+  <section class="store-section" id="store">
+    <div class="container">
+      <div class="section-header">
+        <h2>GAMING <span class="text-neon">STORE</span></h2>
+        <p>Gear up with the Razor's equipment</p>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-3 col-6">
+          <div class="store-card">
+            <img src="https://m.media-amazon.com/images/S/aplus-media-library-service-media/62bb5424-1ba1-4265-977f-21a2a8322b72.__CR0,0,1000,1000_PT0_SX300_V1___.jpg" alt="gaming chair" class="store-img">
+            <h5>Razor Gaming Chair</h5>
+            <p class="store-price">$299.99</p>
+            <button class="btn btn-sm btn-neon w-100">BUY NOW</button>
+          </div>
+        </div>
+        <div class="col-md-3 col-6">
+          <div class="store-card">
+            <img src="https://openboxstore.in/wp-content/uploads/2024/11/1000298121-300x300.jpg" alt="mechanical keyboard" class="store-img">
+            <h5>Razor RGB Keyboard</h5>
+            <p class="store-price">$129.99</p>
+            <button class="btn btn-sm btn-neon w-100">BUY NOW</button>
+          </div>
+        </div>
+        <div class="col-md-3 col-6">
+          <div class="store-card">
+            <img src="https://wise-tech.com.pk/wp-content/uploads/2023/07/Razer-Basilisk-V3-Pro-Wireless-Gaming-Mouse-300x300.png.webp" alt="gaming mouse" class="store-img">
+            <h5>Razor Pro Mouse</h5>
+            <p class="store-price">$79.99</p>
+            <button class="btn btn-sm btn-neon w-100">BUY NOW</button>
+          </div>
+        </div>
+        <div class="col-md-3 col-6">
+          <div class="store-card">
+            <img src="https://m.media-amazon.com/images/S/aplus-media-library-service-media/acef3845-ce2c-4e07-ae1d-8dbaf5a18bc6.__CR0,0,2000,2000_PT0_SX300_V1___.jpg" alt="headset" class="store-img">
+            <h5>Razor Gaming Headset</h5>
+            <p class="store-price">$149.99</p>
+            <button class="btn btn-sm btn-neon w-100">BUY NOW</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== NEWSLETTER ========== -->
+  <section class="newsletter-section">
+    <div class="container">
+      <div class="newsletter-card">
+        <div class="row">
+          <div class="col-lg-8 mx-auto text-center">
+            <h3>LEVEL UP YOUR <span class="text-neon">INBOX</span></h3>
+            <p>Subscribe for exclusive deals, game updates, and tournament alerts</p>
+            <form class="d-flex gap-2 justify-content-center">
+              <input type="email" class="form-control gaming-input w-50" placeholder="Enter your email">
+              <button type="submit" class="btn btn-neon">SUBSCRIBE</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="gaming-footer">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-4">
+          <h4>ParthPlayz<span class="text-neon">Arena</span></h4>
+          <p>Your ultimate gaming destination. Play, compete, and connect with gamers worldwide.</p>
+          <div class="social-links">
+            <a href="#"><i class="bi bi-discord"></i></a>
+            <a href="#"><i class="bi bi-twitch"></i></a>
+            <a href="#"><i class="bi bi-steam"></i></a>
+            <a href="#"><i class="bi bi-reddit"></i></a>
+            <a href="#"><i class="bi bi-youtube"></i></a>
+          </div>
+        </div>
+        <div class="col-lg-2">
+          <h5>COMPANY</h5>
+          <ul>
+            <li><a href="#">About Us</a></li>
+            <li><a href="#">Careers</a></li>
+            <li><a href="#">Press</a></li>
+            <li><a href="#">Blog</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-2">
+          <h5>SUPPORT</h5>
+          <ul>
+            <li><a href="#">Help Center</a></li>
+            <li><a href="#">Contact Us</a></li>
+            <li><a href="#">Safety</a></li>
+            <li><a href="#">Terms of Service</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-4">
+          <h5>DOWNLOAD APP</h5>
+          <p>Get the ParthPlayzArena app for mobile</p>
+          <div class="d-flex gap-2">
+            <button class="btn btn-outline-neon"><i class="bi bi-apple"></i> App Store</button>
+            <button class="btn btn-outline-neon"><i class="bi bi-google-play"></i> Google Play</button>
+          </div>
+        </div>
+      </div>
+      <hr class="bg-white">
+      <div class="text-center">
+        <p>&copy; 2025 ParthPlayzArena. All rights reserved. | <a href="#" class="text-neon-hover">Privacy Policy</a> | <a href="#" class="text-neon-hover">Cookies</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Tournament Modal -->
+  <div class="modal fade gaming-modal" id="tournamentModal" tabindex="-1">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">TOURNAMENT REGISTRATION</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <form class="needs-validation" novalidate>
+            <div class="mb-3">
+              <label class="form-label">Gamertag</label>
+              <input type="text" class="form-control gaming-input" required>
+              <div class="invalid-feedback">Please enter your gamertag</div>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Team Name (Optional)</label>
+              <input type="text" class="form-control gaming-input">
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Game</label>
+              <select class="form-select gaming-input">
+                <option>Battle Royale</option>
+                <option>RPG Championship</option>
+                <option>Racing Cup</option>
+              </select>
+            </div>
+            <div class="mb-3 form-check">
+              <input type="checkbox" class="form-check-input" required>
+              <label class="form-check-label">I agree to tournament rules</label>
+              <div class="invalid-feedback">You must agree to participate</div>
+            </div>
+            <button type="submit" class="btn btn-neon w-100">REGISTER</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Initialize tooltips
+    const tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+    tooltipTriggerList.map(function (el) {
+      return new bootstrap.Tooltip(el)
+    });
+
+    // Initialize popovers
+    const popoverTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="popover"]'))
+    popoverTriggerList.map(function (el) {
+      return new bootstrap.Popover(el)
+    });
+
+    // Form validation
+    (function() {
+      'use strict'
+      var forms = document.querySelectorAll('.needs-validation')
+      Array.prototype.slice.call(forms).forEach(function(form) {
+        form.addEventListener('submit', function(event) {
+          if (!form.checkValidity()) {
+            event.preventDefault()
+            event.stopPropagation()
+          }
+          form.classList.add('was-validated')
+        }, false)
+      })
+    })()
+  </script>
+</body>
+</html>
